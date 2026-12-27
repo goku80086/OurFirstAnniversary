@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For you 💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(#140a26,#2d1650);color:#f1e8ff;font-family:Quicksand,sans-serif;min-height:100dvh;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+section{text-shadow:0 2px 10px #000}
+button,figure,#letter{text-shadow:none}
+section{display:none;min-height:100dvh;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;position:relative}
+section.on{display:flex}
+h1{font:700 2.6rem/1.1 Caveat,cursive}
+button{font:700 1rem Quicksand,sans-serif;background:#c9a2ff;color:#1c0d33;border:0;border-radius:30px;padding:13px 28px;cursor:pointer}
+.cat{font-size:5rem}
+.photos{display:flex;flex-direction:column;align-items:center}
+figure{background:#fff;color:#2d1650;padding:10px 10px 6px;width:190px;transform:rotate(-5deg);margin-top:-14px;box-shadow:0 8px 20px #0008}
+figure:nth-child(even){transform:rotate(5deg)}
+figure img{width:100%;height:170px;object-fit:cover;background:#d9c6f5;display:block}
+figcaption{font:500 1.3rem Caveat,cursive}
+#disc{width:220px;height:220px;border-radius:50%;background:repeating-radial-gradient(#111 0 4px,#262626 5px 6px);display:grid;place-items:center;font-size:3rem}
+#disc.spin{animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#letter{background:#efe4ff;color:#2d1650;font:500 1.5rem/1.4 Caveat,cursive;padding:22px;border-radius:6px;width:100%;max-width:360px;min-height:260px;text-align:left;white-space:pre-wrap}
+.gifts{display:flex;gap:14px}
+.gifts button{font-size:2rem;padding:18px;border-radius:18px}
+#msg{font:700 1.6rem Caveat,cursive;min-height:4em;max-width:320px}
+#heart{font-size:6rem;background:none;padding:0;user-select:none;-webkit-user-select:none;touch-action:none;transition:transform 2s}
+#heart.hold{transform:scale(1.7)}
+@media(prefers-reduced-motion:reduce){#disc.spin{animation:none}}
+
+section.on{animation:enter .8s ease both}
+section.on h1{animation:pop .9s .2s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes enter{from{opacity:0;translate:0 40px}}
+@keyframes pop{from{opacity:0;scale:.5}}
+.cat{animation:bounce 1.4s ease-in-out infinite}
+@keyframes bounce{50%{translate:0 -18px;rotate:8deg}}
+.on figure{animation:drop .9s cubic-bezier(.2,1.4,.4,1) both,sway 3s 2s ease-in-out infinite alternate}
+.on figure:nth-child(2){animation-delay:.5s,2.3s}
+.on figure:nth-child(3){animation-delay:1s,2.6s}
+@keyframes drop{from{opacity:0;translate:0 -300px;rotate:25deg}}
+@keyframes sway{to{rotate:4deg}}
+.gifts button{animation:wiggle 1.6s ease-in-out infinite}
+.gifts button:nth-child(2){animation-delay:.2s}
+.gifts button:nth-child(3){animation-delay:.4s}
+@keyframes wiggle{10%,30%{rotate:-10deg}20%,40%{rotate:10deg}50%{rotate:0deg}}
+.next,#play{animation:pulse 1.8s ease-in-out infinite}
+#heart{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{scale:1.08}}
+.bit{position:fixed;pointer-events:none;font-size:1.4rem;z-index:9;animation:fly 1.4s ease-out forwards}
+@keyframes fly{to{translate:var(--x) var(--y);rotate:200deg;opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.bit{display:none}}
+
+*{-webkit-tap-highlight-color:transparent}
+button,figure,h1,.cat{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button:focus:not(:focus-visible){outline:none}
+.env{width:100%;max-width:360px;position:relative;padding-top:56px;perspective:600px}
+.flap{position:absolute;top:0;left:0;right:0;height:58px;background:#d9c29a;clip-path:polygon(0 100%,50% 0,100% 100%);transform-origin:bottom}
+.on .flap{animation:open 1s .3s ease both}
+@keyframes open{from{transform:rotateX(180deg);z-index:2}}
+#letter{position:relative;max-width:none;min-height:340px;color:#4a2a2a;line-height:34px;padding:78px 24px 70px;
+background:repeating-linear-gradient(transparent 0 33px,#c9a98455 33px 34px) 0 10px,linear-gradient(135deg,#fff8e7,#f3e2bd);
+box-shadow:0 14px 34px #000a,inset 0 0 40px #b8925a55;border-bottom:14px solid #d9c29a}
+.on #letter{animation:rise 1s .9s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes rise{from{opacity:0;translate:0 90px;scale:.85}}
+#letter::before{content:"From the heart";position:absolute;top:20px;left:24px;right:24px;font-size:2rem;font-weight:700;color:#a3213f;border-bottom:2px solid #a3213f55}
+#letter::after{content:"♥";position:absolute;right:18px;bottom:14px;width:48px;height:48px;line-height:48px;text-align:center;border-radius:50%;color:#ffd9d9;background:radial-gradient(circle at 35% 30%,#d9435f,#7d0f2a);box-shadow:0 3px 6px #0006}
+</style>
+</head>
+<body>
+<canvas id="rain"></canvas>
+
+<section class="on">
+  <div class="cat">🐈‍⬛</div>
+  <h1 id="hello"></h1>
+  <p>I made something for you.</p>
+  <button class="next">Open it</button>
+</section>
+
+<section>
+  <h1>Us, in pictures</h1>
+  <div class="photos" id="photos"></div>
+  <button class="next">Play our song</button>
+</section>
+
+<section>
+  <h1>This one is ours</h1>
+  <div id="disc">💜</div>
+  <button id="play">Play</button>
+  <button class="next">Read my letter</button>
+</section>
+
+<section id="letterPage">
+  <h1>Things I wanted to say</h1>
+  <div class="env"><div class="flap"></div><div id="letter"></div></div>
+  <button class="next">Pick your gifts</button>
+</section>
+
+<section>
+  <h1>Open all three</h1>
+  <div class="gifts" id="gifts"></div>
+  <p id="msg"></p>
+  <button class="next" id="last" hidden>One last thing</button>
+</section>
+
+<section>
+  <h1 id="wishTitle">Hold the heart and make a wish</h1>
+  <button id="heart" aria-label="Hold to make a wish">💜</button>
+  <p id="msg2"></p>
+</section>
+
+<audio id="song" src="TheycallthisLove.mp3" loop></audio>
+
+<script>
+// ===== CHANGE ONLY THIS PART =====
+const CONFIG = {
+  name: "Conga",
+  photos: [
+    ["photo1.jpg", "That smile"],
+    ["photo2.jpg", "My favourite day"],
+    ["photo3.jpg", "Us being us"]
+  ],
+  letter: "My Love,\n\nYour smile is still my favourite thing. I love your random lines, your manly voice and the way you care.\n\nStay with me for all the rainy nights.\n\nYours",
+  gifts: [
+    ["🍕", "Coupon: one pizza date, my treat."],
+    ["🎬", "Coupon: a drama night. You pick, I don't complain."],
+    ["🐱", "Coupon: unlimited cat videos, delivered by me."]
+  ],
+  wish: "My wish is simple: you, in every year after this one."
+};
+// =================================
+
+const $ = id => document.getElementById(id);
+const pages = document.querySelectorAll("section");
+let page = 0;
+
+$("hello").textContent = "Hey " + CONFIG.name;
+
+CONFIG.photos.forEach(([src, text]) => {
+  const f = document.createElement("figure");
+  f.innerHTML = `<img src="${src}" alt="${text}"><figcaption>${text}</figcaption>`;
+  $("photos").append(f);
+});
+
+function typeLetter() {
+  setTimeout(typeNow, 1800);
+}
+function typeNow() {
+  let i = 0;
+  const t = setInterval(() => {
+    $("letter").textContent = CONFIG.letter.slice(0, ++i);
+    if (i >= CONFIG.letter.length) clearInterval(t);
+  }, 35);
+}
+
+document.querySelectorAll(".next").forEach(b => b.onclick = () => {
+  pages[page].classList.remove("on");
+  pages[++page].classList.add("on");
+  scrollTo(0, 0);
+  if (pages[page].id === "letterPage") typeLetter();
+});
+
+$("play").onclick = () => {
+  const s = $("song");
+  if (s.paused) {
+    s.play().then(() => {
+      $("disc").classList.add("spin");
+      $("play").textContent = "Pause";
+    }).catch(() => $("play").textContent = "They call this Love");
+  } else {
+    s.pause();
+    $("disc").classList.remove("spin");
+    $("play").textContent = "Play";
+  }
+};
+
+const opened = new Set();
+CONFIG.gifts.forEach(([icon, text], i) => {
+  const b = document.createElement("button");
+  b.textContent = "🎁";
+  b.onclick = () => {
+    b.textContent = icon;
+    $("msg").textContent = text;
+    opened.add(i);
+    if (opened.size === CONFIG.gifts.length) $("last").hidden = false;
+  };
+  $("gifts").append(b);
+});
+
+const heart = $("heart");
+let timer;
+const start = () => {
+  heart.classList.add("hold");
+  timer = setTimeout(() => {
+    $("wishTitle").textContent = "Wish made ✨";
+    $("msg2").textContent = CONFIG.wish;
+    $("msg2").style.font = "700 2rem Caveat, cursive";
+    heart.textContent = "💖";
+    burst(innerWidth / 2, innerHeight / 2, 80, 600);
+  }, 2000);
+};
+const stop = () => { clearTimeout(timer); heart.classList.remove("hold"); };
+heart.onpointerdown = start;
+heart.onpointerup = heart.onpointerleave = heart.onpointercancel = stop;
+heart.onkeydown = e => { if (e.key === "Enter" && !e.repeat) start(); };
+heart.onkeyup = stop;
+heart.oncontextmenu = e => e.preventDefault();
+
+// hearts burst on every tap
+function burst(x, y, n, spread) {
+  for (let i = 0; i < n; i++) {
+    const b = document.createElement("span");
+    b.className = "bit";
+    b.textContent = ["💜", "✨", "🌸", "💖"][i % 4];
+    b.style.left = x + "px";
+    b.style.top = y + "px";
+    b.style.setProperty("--x", (Math.random() - .5) * spread + "px");
+    b.style.setProperty("--y", (Math.random() - .7) * spread + "px");
+    document.body.append(b);
+    setTimeout(() => b.remove(), 1400);
+  }
+}
+addEventListener("pointerdown", e => burst(e.clientX, e.clientY, 8, 180));
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {Reflector} from 'three/addons/objects/Reflector.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+
+const R = new THREE.WebGLRenderer({canvas: document.getElementById('rain'), antialias: true});
+R.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+R.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0d0620);
+scene.fog = new THREE.FogExp2(0x0d0620, .035);
+const cam = new THREE.PerspectiveCamera(60, 1, .1, 100);
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+// 2. PBR textures, generated in code: colour, roughness, normal
+const N = 256, h = new Float32Array(N * N);
+for (let s = 64; s >= 2; s /= 2) {
+  const g = N / s, v = Array.from({length: g * g}, Math.random);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const X = x / s, Y = y / s, i = X | 0, j = Y | 0;
+    const at = (a, b) => v[(b % g) * g + a % g], L = THREE.MathUtils.lerp;
+    h[y * N + x] += L(L(at(i, j), at(i+1, j), X-i), L(at(i, j+1), at(i+1, j+1), X-i), Y-j) * s / 128;
+  }
+}
+function tex(fn, srgb) {
+  const d = new Uint8Array(N * N * 4);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) d.set([...fn(x, y), 255], (y * N + x) * 4);
+  const t = new THREE.DataTexture(d, N, N);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.magFilter = THREE.LinearFilter;
+  t.minFilter = THREE.LinearMipmapLinearFilter;
+  t.generateMipmaps = true;
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+  t.needsUpdate = true;
+  return t;
+}
+const H = (x, y) => h[((y+N)%N) * N + (x+N)%N];
+const stone = {
+  map: tex((x,y) => { const k = 50 + H(x,y) * 90; return [k, k*.8, k*1.25]; }, true),
+  roughnessMap: tex((x,y) => { const k = H(x,y) * 230; return [k,k,k]; }),
+  normalMap: tex((x,y) => {
+    const n = new THREE.Vector3((H(x-1,y)-H(x+1,y))*4, (H(x,y-1)-H(x,y+1))*4, 1).normalize();
+    return [n.x*127+128, n.y*127+128, n.z*127+128];
+  }),
+  metalness: .25
+};
+
+// 3. planar reflection under a see-through wet stone floor
+const floorGeo = new THREE.CircleGeometry(30, 64);
+const mirror = new Reflector(floorGeo, {textureWidth: 512, textureHeight: 512, color: 0x777788});
+mirror.rotation.x = -Math.PI / 2;
+const wet = new THREE.Mesh(floorGeo, new THREE.MeshStandardMaterial({...stone, transparent: true, opacity: .55}));
+wet.rotation.x = -Math.PI / 2;
+wet.position.y = .01;
+scene.add(mirror, wet);
+
+// 1. procedural instancing: pillars, hearts, rain
+const dummy = new THREE.Object3D();
+function many(geo, mat, list) {
+  const m = new THREE.InstancedMesh(geo, mat, list.length);
+  list.forEach((p, i) => place(m, i, p));
+  scene.add(m);
+  return m;
+}
+function place(m, i, p) {
+  dummy.position.set(p.x, p.y, p.z);
+  dummy.rotation.set(0, p.r || 0, 0);
+  dummy.scale.set(p.s || 1, p.sy || p.s || 1, p.s || 1);
+  dummy.updateMatrix();
+  m.setMatrixAt(i, dummy.matrix);
+}
+const posts = Array.from({length: 46}, () => {
+  const a = rnd(0, 6.28), d = rnd(8, 20), sy = rnd(1, 6);
+  return {x: Math.cos(a)*d, z: Math.sin(a)*d, y: sy/2, s: 1, sy, r: a};
+});
+many(new THREE.BoxGeometry(.8, 1, .8), new THREE.MeshStandardMaterial(stone), posts);
+
+const glow = (c, i) => new THREE.MeshStandardMaterial({color: c, emissive: c, emissiveIntensity: i});
+const sh = new THREE.Shape();
+sh.moveTo(0, -1);
+sh.bezierCurveTo(-2, .2, -1, 1.6, 0, .6);
+sh.bezierCurveTo(1, 1.6, 2, .2, 0, -1);
+const heartGeo = new THREE.ExtrudeGeometry(sh, {depth: .4, bevelSize: .12, bevelThickness: .15, bevelSegments: 4});
+heartGeo.center();
+
+// 4. emissive things that bloom
+many(new THREE.SphereGeometry(.16), glow(0xffb45c, 3), posts.map(p => ({x: p.x, y: p.sy + .25, z: p.z})));
+const big = new THREE.Mesh(heartGeo, glow(0xff4f9a, 1.3));
+big.position.y = 5;
+scene.add(big);
+const little = Array.from({length: 120}, () => ({x: rnd(-9,9), y: rnd(.3,10), z: rnd(-9,9), s: rnd(.05,.14), r: rnd(0,6)}));
+const hearts = many(heartGeo, glow(0xc98bff, 1.6), little);
+const drops = Array.from({length: 700}, () => ({x: rnd(-12,12), y: rnd(0,14), z: rnd(-12,12)}));
+const rain = many(new THREE.BoxGeometry(.012, .35, .012), new THREE.MeshBasicMaterial({color: 0x8f7fc0, transparent: true, opacity: .5}), drops);
+
+// 5. volumetric light shafts (soft additive cones)
+const beam = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+  uniforms: {t: {value: 0}},
+  vertexShader: `varying vec2 u; varying vec3 n, e;
+    void main(){ u = uv; vec4 p = modelViewMatrix * vec4(position,1.); e = -p.xyz;
+    n = normalMatrix * normal; gl_Position = projectionMatrix * p; }`,
+  fragmentShader: `uniform float t; varying vec2 u; varying vec3 n, e;
+    void main(){ float soft = pow(abs(dot(normalize(n), normalize(e))), 2.5);
+    float dust = .8 + .2 * sin(u.x * 60. + t) * sin(u.x * 23. - t * .7);
+    gl_FragColor = vec4(.6, .4, 1., soft * u.y * dust * .22); }`
+});
+for (const x of [-4, 0, 4]) {
+  const c = new THREE.Mesh(new THREE.ConeGeometry(2.4, 13, 40, 1, true), beam);
+  c.position.set(x, 6.5, -2);
+  c.rotation.z = x * .04;
+  scene.add(c);
+}
+scene.add(new THREE.HemisphereLight(0x9a80ff, 0x120818, 1.2));
+const lamp = new THREE.PointLight(0xff5fa8, 60, 30);
+lamp.position.set(0, 4, 1);
+scene.add(lamp);
+
+// 6. bloom, then colour grading
+const fx = new EffectComposer(R);
+fx.addPass(new RenderPass(scene, cam));
+fx.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), .8, .5, .75));
+fx.addPass(new OutputPass());
+const grade = new ShaderPass({
+  uniforms: {tDiffuse: {value: null}, t: {value: 0}},
+  vertexShader: `varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float t; varying vec2 u;
+    void main(){ vec3 c = texture2D(tDiffuse, u).rgb;
+    float l = dot(c, vec3(.299,.587,.114));
+    c = mix(vec3(l), c, 1.18);
+    c += mix(vec3(.02,0.,.06), vec3(.05,.02,-.02), l);
+    c = (c - .5) * 1.06 + .5;
+    c *= 1. - .7 * pow(length(u - .5), 2.);
+    c += (fract(sin(dot(u + fract(t), vec2(12.9898,78.233))) * 43758.5) - .5) * .03;
+    gl_FragColor = vec4(c, 1.); }`
+});
+fx.addPass(grade);
+
+function resize() {
+  R.setSize(innerWidth, innerHeight, false);
+  fx.setSize(innerWidth, innerHeight);
+  cam.aspect = innerWidth / innerHeight;
+  cam.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+resize();
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+R.setAnimationLoop(ms => {
+  const t = still ? 0 : ms / 1000;
+  const page = [...document.querySelectorAll('section')].findIndex(s => s.classList.contains('on'));
+  const a = Math.sin(t * .15) * .3 + page * .35;
+  cam.position.lerp(dummy.position.set(Math.sin(a) * 13, 3.2, Math.cos(a) * 13), .03);
+  cam.lookAt(0, 3.4, 0);
+  big.rotation.y = t * .6;
+  big.scale.setScalar(1 + Math.max(0, Math.sin(t * 4)) * .08);
+  little.forEach((p, i) => place(hearts, i, {...p, y: (p.y + t * .3) % 10, r: p.r + t}));
+  drops.forEach((p, i) => place(rain, i, {...p, y: ((p.y - t * 9) % 14 + 14) % 14}));
+  hearts.instanceMatrix.needsUpdate = rain.instanceMatrix.needsUpdate = true;
+  beam.uniforms.t.value = grade.uniforms.t.value = t;
+  fx.render();
+});
+</script>
+</body>
+</html>
